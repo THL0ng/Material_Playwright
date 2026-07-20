@@ -272,6 +272,18 @@ export class BasePage {
         });
     }
 
+    protected async handleDialog(accept: boolean = true, promptText?: string): Promise<void> {
+        this.page.once('dialog', async dialog => {
+            if (promptText && dialog.type() === 'prompt') {
+                await dialog.accept(promptText);
+            } else if (accept) {
+                await dialog.accept(); // Bấm OK
+            } else {
+                await dialog.dismiss(); // Bấm Cancel
+            }
+        });
+    }
+
 
     //----------------------------------------------------------------------------------------------------------------------
     // NAVIGATION

@@ -2,10 +2,12 @@ import { test as base, Page } from '@playwright/test';
 import * as allure from 'allure-js-commons'; 
 import * as fs from 'fs';
 import { RegisterPage } from '../pages/RegisterPage';
+import { TodolistPage } from '@pages/TodolistPage';
 
 // 1. Định nghĩa các fixture bạn sẽ dùng
 type MyFixtures = {
   registerPage: RegisterPage;
+  todolistPage: TodolistPage;
 };
 
 // 2. Mở rộng test của Playwright
@@ -14,7 +16,13 @@ export const test = base.extend<MyFixtures>({
   registerPage: async ({ page }, use) => {
     await use(new RegisterPage(page));
   },
+
+  todolistPage: async ({ page }, use) => {
+    await use(new TodolistPage(page));
+  },
 });
+
+
 
 // 3. Export lại expect để dùng đồng bộ
 export { expect } from '@playwright/test';
