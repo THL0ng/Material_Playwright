@@ -25,6 +25,13 @@ test.describe('Register Page', () => {
     await todolistPage.clickDeleteTask();
    });
 
+   test('TC03 - Test draganddrop page', async ({ draganddropPage }) => {
+    await draganddropPage.page.goto(process.env.BASE_URL!);
+    await draganddropPage.clickLesson5();
+    
+    await draganddropPage.clickDragandDrop();
+   });
+
 
 
 
