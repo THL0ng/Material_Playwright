@@ -1,0 +1,7 @@
+[FAIL] | step="Dropdown Value: Interest" | reason="locator.selectOption: Error: Element is not a <select> element
+Call log:
+  - waiting for locator('option[value="art"]')
+    - locator resolved to <option value="art">Art</option>
+  - attempting select option action
+    - waiting for element to be visible and enabled
+"

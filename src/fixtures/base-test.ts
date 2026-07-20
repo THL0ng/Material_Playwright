@@ -1,18 +1,18 @@
-import { test as base } from '@playwright/test';
+import { test as base, Page } from '@playwright/test';
 import * as allure from 'allure-js-commons'; 
 import * as fs from 'fs';
-import { LoginPage } from '../pages/LoginPage';
+import { RegisterPage } from '../pages/RegisterPage';
 
 // 1. Định nghĩa các fixture bạn sẽ dùng
 type MyFixtures = {
-  loginPage: LoginPage;
+  registerPage: RegisterPage;
 };
 
 // 2. Mở rộng test của Playwright
 export const test = base.extend<MyFixtures>({
-  // Tự động khởi tạo loginPage khi được gọi trong test
-  loginPage: async ({ page }, use) => {
-    await use(new LoginPage(page));
+  // Tự động khởi tạo registerPage khi được gọi trong test
+  registerPage: async ({ page }, use) => {
+    await use(new RegisterPage(page));
   },
 });
 
