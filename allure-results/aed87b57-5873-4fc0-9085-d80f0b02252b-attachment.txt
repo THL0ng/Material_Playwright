@@ -1,0 +1,2 @@
+[PASS] | step="Click: Click lesson_01: Open new tab"
+[PASS] | step="Click: Click to open Example 1 in new tab"

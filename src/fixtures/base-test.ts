@@ -4,12 +4,16 @@ import * as fs from 'fs';
 import { RegisterPage } from '../pages/RegisterPage';
 import { TodolistPage } from '@pages/TodolistPage';
 import { DragandDropPage } from '@pages/DragandDropPage';
+import { OpenNewTabPage } from '@pages/OpenNewTabPage';
 
 // 1. Định nghĩa các fixture bạn sẽ dùng
 type MyFixtures = {
   registerPage: RegisterPage;
   todolistPage: TodolistPage;
   draganddropPage: DragandDropPage;
+  openNewTab : OpenNewTabPage;
+
+  
 };
 
 // 2. Mở rộng test của Playwright
@@ -25,6 +29,10 @@ export const test = base.extend<MyFixtures>({
 
   draganddropPage: async ({ page }, use) => {
     await use(new DragandDropPage(page));
+  },
+
+  openNewTab: async ({ page }, use) => {
+    await use(new OpenNewTabPage(page));
   },
 });
 

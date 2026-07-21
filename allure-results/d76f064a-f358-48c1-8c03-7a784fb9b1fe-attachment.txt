@@ -1,0 +1,2 @@
+[PASS] | step="Click: Click lesson_03: DOM disappear"
+[PASS] | step="Fill: Nhập công việc mới"

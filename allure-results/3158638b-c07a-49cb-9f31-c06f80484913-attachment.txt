@@ -1,0 +1,11 @@
+[FAIL] | step="Click: Click lesson_03: DOM disappear" | reason="expect(locator).toBeVisible() failed
+
+Locator: getByRole('link', { name: 'Bài học 3: Thực hành DOM biến mất nhanh' })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 5000ms
+  - waiting for getByRole('link', { name: 'Bài học 3: Thực hành DOM biến mất nhanh' })
+"

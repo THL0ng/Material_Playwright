@@ -1,0 +1,4 @@
+[PASS] | step="Checkbox: Male (Check)"
+[PASS] | step="Dropdown Value: Interest"
+[PASS] | step="Dropdown Label: Country"
+[PASS] | step="Upload File: Profile Picture"

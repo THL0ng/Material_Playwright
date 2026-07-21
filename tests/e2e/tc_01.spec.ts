@@ -1,9 +1,13 @@
 import { test, expect } from '../../src/fixtures/base-test';
 
 test.describe('Register Page', () => {
+
+  test.beforeEach(async ({ page }) => {
+    // Nếu dùng chung đối tượng page cơ bản
+    await page.goto(process.env.BASE_URL!);
+});
   
   test('TC01 - Test register page', async ({ registerPage }) => {
-    await registerPage.page.goto(process.env.BASE_URL!);
     await registerPage.clickLession1();
 
 
@@ -17,7 +21,6 @@ test.describe('Register Page', () => {
 
 
    test('TC02 - Test todolist page', async ({ todolistPage }) => {
-    await todolistPage.page.goto(process.env.BASE_URL!);
     await todolistPage.clickLesson3();
 
     await todolistPage.fillTask('Task 1');
@@ -26,7 +29,6 @@ test.describe('Register Page', () => {
    });
 
    test('TC03 - Test draganddrop page', async ({ draganddropPage }) => {
-    await draganddropPage.page.goto(process.env.BASE_URL!);
     await draganddropPage.clickLesson5();
     
     await draganddropPage.clickDragandDrop();
