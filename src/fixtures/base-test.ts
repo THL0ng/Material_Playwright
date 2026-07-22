@@ -5,7 +5,7 @@ import { DragandDropPage } from '../pages/DragandDropPage';
 import { OpenNewTabPage } from '../pages/OpenNewTabPage';
 import { DetectUserPage } from '../pages/DetectUserPage';
 import { MessagePage } from '../pages/MessagePage';
-
+import { OTPPage } from '../pages/OTP_Page';
 
 // 1. Định nghĩa các fixture bạn sẽ dùng
 type MyFixtures = {
@@ -15,6 +15,7 @@ type MyFixtures = {
   openNewTab : OpenNewTabPage;
   detect : DetectUserPage;
   inform : MessagePage;
+  OTP : OTPPage;
 
   
 };
@@ -44,6 +45,11 @@ export const test = base.extend<MyFixtures>({
 
   inform: async ({ page }, use) => {
     await use(new MessagePage(page));
+  },
+  
+
+  OTP: async ({ page }, use) => {
+    await use(new OTPPage(page));
   },
 
 

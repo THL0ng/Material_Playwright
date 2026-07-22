@@ -1,0 +1,4 @@
+[PASS] | step="Click: Click OTP link"
+[PASS] | step="Type: OTP_Field"
+[PASS] | step="Type: FieldName"
+[PASS] | step="Click: Click submit button"

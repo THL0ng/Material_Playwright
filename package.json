@@ -6,9 +6,6 @@
   "engines": {
     "node": ">=18.0.0"
   },
-
-
-
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
@@ -17,20 +14,13 @@
     "allure:generate": "allure generate allure-results -o allure-report --clean",
     "allure:open": "allure open allure-report",
     "allure:report": "npm run allure:generate && npm run allure:open",
-
-
     "test:staging": "cross-env NODE_ENV=staging playwright test --project=chromium",
     "test:staging:check": "cross-env NODE_ENV=staging playwright test --project=chromium-no-auth",
-
     "test:prod": "cross-env NODE_ENV=prod playwright test --project=chromium",
     "test:prod:check": "cross-env NODE_ENV=prod playwright test --project=chromium-no-auth",
-
     "test:local": "cross-env NODE_ENV=local playwright test --project=chromium",
     "test:local:check": "cross-env NODE_ENV=local playwright test --project=chromium-no-auth"
   },
-
-
-
   "devDependencies": {
     "@playwright/test": "1.60.0",
     "@types/node": "^25.9.3",
@@ -40,12 +30,13 @@
     "dotenv": "^17.4.2",
     "zod": "^4.4.3"
   },
-
-
   "keywords": [
     "playwright",
     "automation",
     "e2e"
   ],
-  "author": "YourName"
+  "author": "YourName",
+  "dependencies": {
+    "otpauth": "^9.5.1"
+  }
 }
