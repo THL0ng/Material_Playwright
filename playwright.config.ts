@@ -28,6 +28,16 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'on-first-retry',
+
+    // Cấu hình định dạng locale (ví dụ: tiếng Anh - Mỹ hoặc Anh - Anh)
+    locale: 'en-US', // hoặc 'en-GB'
+
+    // Cấu hình múi giờ (ví dụ: giờ chuẩn UTC hoặc múi giờ cụ thể)
+    timezoneId: 'UTC', // hoặc 'Asia/Ho_Chi_Minh', 'America/New_York', ..
+
+    permissions: ['geolocation', 'notifications', 'camera', 'microphone'],
+
+
   },
 
   projects: [

@@ -1,0 +1,2 @@
+[PASS] | step="Click: Click lesson 7: Hiển thị alert, confirm, prompt"
+[PASS] | step="Click: Click alert button"

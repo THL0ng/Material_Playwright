@@ -25,6 +25,9 @@ test.describe('Open New Tab Page', () => {
     });
 
 
+    // Xử lý Dom biến mất nhanh bằng codegen. CLick nhanh vào mess trước khi nó biến mất sẽ lấy dc locator của message.
+
+
 
 
 

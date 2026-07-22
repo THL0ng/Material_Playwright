@@ -1,10 +1,11 @@
 import { test as base, Page } from '@playwright/test';
-import * as allure from 'allure-js-commons'; 
-import * as fs from 'fs';
 import { RegisterPage } from '../pages/RegisterPage';
-import { TodolistPage } from '@pages/TodolistPage';
-import { DragandDropPage } from '@pages/DragandDropPage';
-import { OpenNewTabPage } from '@pages/OpenNewTabPage';
+import { TodolistPage } from '../pages/TodolistPage';
+import { DragandDropPage } from '../pages/DragandDropPage';
+import { OpenNewTabPage } from '../pages/OpenNewTabPage';
+import { DetectUserPage } from '../pages/DetectUserPage';
+import { MessagePage } from '../pages/MessagePage';
+
 
 // 1. Định nghĩa các fixture bạn sẽ dùng
 type MyFixtures = {
@@ -12,6 +13,8 @@ type MyFixtures = {
   todolistPage: TodolistPage;
   draganddropPage: DragandDropPage;
   openNewTab : OpenNewTabPage;
+  detect : DetectUserPage;
+  inform : MessagePage;
 
   
 };
@@ -34,6 +37,16 @@ export const test = base.extend<MyFixtures>({
   openNewTab: async ({ page }, use) => {
     await use(new OpenNewTabPage(page));
   },
+
+  detect: async ({ page }, use) => {
+    await use(new DetectUserPage(page));
+  },
+
+  inform: async ({ page }, use) => {
+    await use(new MessagePage(page));
+  },
+
+
 });
 
 

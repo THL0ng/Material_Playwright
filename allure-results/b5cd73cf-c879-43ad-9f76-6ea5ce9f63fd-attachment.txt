@@ -1,1 +1,0 @@
-Đây là test pass, dùng để verify pipeline

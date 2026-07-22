@@ -1,2 +1,0 @@
-[PASS] | step="Checkbox: Male (Check)"
-[PASS] | step="Dropdown Value: Interest"
