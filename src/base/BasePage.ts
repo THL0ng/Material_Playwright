@@ -1,4 +1,4 @@
-import { Page, Locator, Response, expect, test } from '@playwright/test';
+import { Page, Locator, Response, expect, test, Download } from '@playwright/test';
 import { CONFIG } from '@constants/config';
 
 
@@ -269,6 +269,22 @@ export class BasePage {
             );
     
             expect(actualNames.sort()).toEqual(expectedNames.sort());
+        });
+    }
+
+    protected async downloadFile(
+        actionToTriggerDownload: () => Promise<void>,
+        options: { timeout?: number } = {}
+    ): Promise<Download> {
+        const timeout = options.timeout ?? CONFIG.TIMEOUTS.UI_ACTION;
+    
+        return await this.performAction("Download File", async () => {
+            // Playwright lắng nghe sự kiện download đồng thời với action kích hoạt
+            const [download] = await Promise.all([
+                this.page.waitForEvent('download', { timeout }),
+                actionToTriggerDownload()
+            ]);
+            return download;
         });
     }
 

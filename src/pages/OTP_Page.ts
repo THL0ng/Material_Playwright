@@ -29,18 +29,18 @@ export class OTPPage extends BasePage {
 
     async createAndInputOTP() {
         const secretKey = "XSVI3RJSWK6KQC3AOKETUE7YL7ETRABT4WTJFABAOUU2DUZSTARHX2QJIRCTUAV5SUEZJSOUKHDDVFA53VZ5FOTPMIEPIFOYUTQWU2A";
-    
-    // Tạo mã TOTP trực tiếp
-    let totp = new OTPAuth.TOTP({
-        secret: secretKey,
-        digits: 6,
-        period: 30
-    });
-    const code = totp.generate(); 
 
-    // Tiến hành điền vào ô OTP
-    await this.typeField(this.OTP_Form, code, 'OTP_Field');
-}
+        // Tạo mã TOTP trực tiếp
+        let totp = new OTPAuth.TOTP({
+            secret: secretKey,
+            digits: 6,
+            period: 30
+        });
+        const code = totp.generate();
+
+        // Tiến hành điền vào ô OTP
+        await this.typeField(this.OTP_Form, code, 'OTP_Field');
+    }
 
 
     async enterName() {
@@ -55,7 +55,7 @@ export class OTPPage extends BasePage {
         await this.click(this.submitButton, 'Click reset button');
     }
 
-    
+
 
 
 

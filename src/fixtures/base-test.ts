@@ -6,6 +6,7 @@ import { OpenNewTabPage } from '../pages/OpenNewTabPage';
 import { DetectUserPage } from '../pages/DetectUserPage';
 import { MessagePage } from '../pages/MessagePage';
 import { OTPPage } from '../pages/OTP_Page';
+import { DownloadFilePage } from '../pages/DownloadFilePage';
 
 // 1. Định nghĩa các fixture bạn sẽ dùng
 type MyFixtures = {
@@ -16,6 +17,7 @@ type MyFixtures = {
   detect : DetectUserPage;
   inform : MessagePage;
   OTP : OTPPage;
+  downloadFile : DownloadFilePage;
 
   
 };
@@ -50,6 +52,10 @@ export const test = base.extend<MyFixtures>({
 
   OTP: async ({ page }, use) => {
     await use(new OTPPage(page));
+  },
+
+  downloadFile: async ({ page }, use) => {
+    await use(new DownloadFilePage(page));
   },
 
 
